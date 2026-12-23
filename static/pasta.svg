@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustratie van een bord pasta">
+  <rect width="800" height="450" fill="#ffe4bd"/>
+  <circle cx="400" cy="225" r="150" fill="#fffaf2"/>
+  <circle cx="400" cy="225" r="112" fill="#f7c873"/>
+  <path d="M305 205c55-58 135 42 190-18M300 245c62-48 128 38 200-20M325 280c48-38 104 24 155-14" fill="none" stroke="#e99b35" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="345" cy="190" r="22" fill="#c93f2e"/>
+  <circle cx="455" cy="255" r="24" fill="#c93f2e"/>
+  <path d="M405 155c28-30 58-22 72 4-28 20-55 16-72-4Z" fill="#477a4d"/>
+  <path d="M300 300c-32 8-48 28-45 52 28-2 45-20 45-52Z" fill="#477a4d"/>
+</svg>

@@ -1,0 +1,169 @@
+/* De hele pagina */
+body {
+    margin: 0;
+    background-color: #fff8ef;
+    color: #35231c;
+    font-family: Arial, sans-serif;
+}
+
+/* Bovenkant van de website */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background-color: white;
+    border-bottom: 1px solid #f0dcc9;
+}
+
+.logo {
+    color: #35231c;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Nav zet de links naast elkaar */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+nav a {
+    color: #9f2d20;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+h1 {
+    font-size: 42px;
+}
+
+h2 {
+    margin-top: 36px;
+}
+
+/* Kaarten met gerechten naast elkaar */
+.gerechten {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.kaart {
+    width: 280px;
+    background-color: white;
+    border: 1px solid #f0dcc9;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.kaart.groot {
+    width: auto;
+    padding: 24px;
+}
+
+.kaart.uit {
+    opacity: 0.55;
+}
+
+.kaart img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.kaart-tekst {
+    padding: 16px;
+}
+
+/* Formulieren */
+.formulier {
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 24px;
+    background-color: white;
+    border: 1px solid #f0dcc9;
+    border-radius: 18px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+nav form {
+    display: inline;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: bold;
+}
+
+input,
+select {
+    padding: 10px;
+    border: 1px solid #d9c1ad;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+button,
+.knop {
+    display: inline-block;
+    padding: 11px 18px;
+    background-color: #c93f2e;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.knop:hover {
+    background-color: #9f2d20;
+}
+
+.melding {
+    padding: 14px;
+    background-color: #dff3df;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+footer {
+    padding: 24px;
+    text-align: center;
+    color: #725c52;
+}
+
+/* Op een telefoon onder elkaar */
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .kaart {
+        width: 100%;
+    }
+}
