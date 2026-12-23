@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block titel %}{{ rol }}{% endblock %}
+
+{% block inhoud %}
+<section class="kaart groot">
+    <h1>Hallo {{ gebruiker.naam }} 👋</h1>
+    <p>Je bent ingelogd als {{ rol }}.</p>
+    <p>Dit scherm is in stap 1 nog leeg. In stap 2 komt hier het werk voor de {{ rol }}.</p>
+</section>
+{% endblock %}

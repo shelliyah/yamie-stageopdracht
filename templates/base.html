@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titel %}Yamie Pastabar{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <a class="logo" href="/">🍝 Yamie Pastabar</a>
+
+    <nav>
+        <a href="/">Menu</a>
+
+        {% if gebruiker %}
+            {% if gebruiker.rol == "eigenaar" %}
+                <a href="/eigenaar">Mijn scherm</a>
+            {% elif gebruiker.rol == "keuken" %}
+                <a href="/keuken">Mijn scherm</a>
+            {% elif gebruiker.rol == "bezorger" %}
+                <a href="/bezorger">Mijn scherm</a>
+            {% else %}
+                <a href="/klant">Mijn scherm</a>
+            {% endif %}
+
+            <form method="post" action="/uitloggen">
+                <button type="submit">Uitloggen ({{ gebruiker.naam }})</button>
+            </form>
+        {% else %}
+            <a href="/inloggen">Inloggen</a>
+            <a class="knop" href="/registreren">Account maken</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    {% for melding in get_flashed_messages() %}
+        <p class="melding">{{ melding }}</p>
+    {% endfor %}
+
+    {% block inhoud %}{% endblock %}
+</main>
+
+<footer>
+    Stap 1 - menu en inloggen per rol
+</footer>
+
+</body>
+</html>

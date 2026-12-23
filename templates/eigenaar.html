@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block titel %}Eigenaar{% endblock %}
+
+{% block inhoud %}
+<h1>Menu beheren</h1>
+<p>Hier kan de eigenaar gerechten toevoegen, aanpassen en uitzetten.</p>
+
+<section class="kaart groot">
+    <h2>Nieuw gerecht</h2>
+
+    <form method="post" action="/eigenaar/gerecht">
+        <label>
+            Naam
+            <input type="text" name="naam" required>
+        </label>
+
+        <label>
+            Groep
+            <select name="groep_id">
+                {% for groep in groepen %}
+                    <option value="{{ groep.id }}">{{ groep.naam }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Prijs
+            <input type="text" name="prijs" placeholder="12,50" required>
+        </label>
+
+        <label>
+            Beschrijving
+            <input type="text" name="beschrijving">
+        </label>
+
+        <label>
+            Plaatje
+            <select name="afbeelding">
+                <option value="/static/pasta.svg">Pasta</option>
+                <option value="/static/drinken.svg">Drinken</option>
+            </select>
+        </label>
+
+        <button class="knop" type="submit">Gerecht toevoegen</button>
+    </form>
+</section>
+
+<h2>Alle gerechten</h2>
+
+<div class="gerechten">
+    {% for gerecht in gerechten %}
+        <article class="kaart {% if not gerecht.actief %}uit{% endif %}">
+            <img src="{{ gerecht.afbeelding }}" alt="{{ gerecht.naam }}">
+
+            <form class="kaart-tekst" method="post" action="/eigenaar/gerecht">
+                <input type="hidden" name="id" value="{{ gerecht.id }}">
+
+                <label>
+                    Naam
+                    <input type="text" name="naam" value="{{ gerecht.naam }}" required>
+                </label>
+
+                <label>
+                    Groep
+                    <select name="groep_id">
+                        {% for groep in groepen %}
+                            <option value="{{ groep.id }}"
+                                {% if groep.id == gerecht.groep_id %}selected{% endif %}>
+                                {{ groep.naam }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label>
+                    Prijs
+                    <input type="text" name="prijs"
+                           value="{{ '%.2f'|format(gerecht.prijs_cent / 100) }}" required>
+                </label>
+
+                <label>
+                    Beschrijving
+                    <input type="text" name="beschrijving" value="{{ gerecht.beschrijving }}">
+                </label>
+
+                <label>
+                    Plaatje
+                    <select name="afbeelding">
+                        <option value="/static/pasta.svg"
+                            {% if gerecht.afbeelding == '/static/pasta.svg' %}selected{% endif %}>
+                            Pasta
+                        </option>
+                        <option value="/static/drinken.svg"
+                            {% if gerecht.afbeelding == '/static/drinken.svg' %}selected{% endif %}>
+                            Drinken
+                        </option>
+                    </select>
+                </label>
+
+                <p>Status: <strong>{% if gerecht.actief %}Aan{% else %}Uit{% endif %}</strong></p>
+                <button class="knop" type="submit">Opslaan</button>
+            </form>
+
+            <form class="kaart-tekst" method="post" action="/eigenaar/gerecht/status">
+                <input type="hidden" name="id" value="{{ gerecht.id }}">
+                <button type="submit">
+                    {% if gerecht.actief %}Uitzetten{% else %}Aanzetten{% endif %}
+                </button>
+            </form>
+        </article>
+    {% endfor %}
+</div>
+
+<section class="kaart groot">
+    <h2>Account voor keuken of bezorger</h2>
+
+    <form method="post" action="/eigenaar/medewerker">
+        <label>
+            Naam
+            <input type="text" name="naam" required>
+        </label>
+
+        <label>
+            E-mailadres
+            <input type="email" name="email" required>
+        </label>
+
+        <label>
+            Tijdelijk wachtwoord
+            <input type="password" name="wachtwoord" required minlength="8">
+        </label>
+
+        <label>
+            Rol
+            <select name="rol">
+                <option value="keuken">Keuken</option>
+                <option value="bezorger">Bezorger</option>
+            </select>
+        </label>
+
+        <button class="knop" type="submit">Account maken</button>
+    </form>
+
+    <h3>Medewerkers</h3>
+    <ul>
+        {% for medewerker in medewerkers %}
+            <li>{{ medewerker.naam }} - {{ medewerker.email }} ({{ medewerker.rol }})</li>
+        {% else %}
+            <li>Nog geen medewerkers.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

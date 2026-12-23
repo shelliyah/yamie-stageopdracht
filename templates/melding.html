@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block titel %}{{ titel }}{% endblock %}
+
+{% block inhoud %}
+<section class="kaart groot">
+    <h1>{{ titel }}</h1>
+    <p>{{ tekst }}</p>
+    <a class="knop" href="/">Terug naar het menu</a>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block titel %}Account maken{% endblock %}
+
+{% block inhoud %}
+<section class="formulier">
+    <h1>Account maken</h1>
+
+    <form method="post">
+        <label>
+            Naam
+            <input type="text" name="naam" required>
+        </label>
+
+        <label>
+            E-mailadres
+            <input type="email" name="email" required>
+        </label>
+
+        <label>
+            Wachtwoord
+            <input type="password" name="wachtwoord" required minlength="8">
+        </label>
+
+        <button class="knop" type="submit">Account maken</button>
+    </form>
+
+    <p>Heb je al een account? <a href="/inloggen">Log in</a>.</p>
+</section>
+{% endblock %}

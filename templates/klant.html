@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block titel %}Klant{% endblock %}
+
+{% block inhoud %}
+<section class="kaart groot">
+    <h1>Hallo {{ gebruiker.naam }} 👋</h1>
+    <p>Je bent ingelogd als klant.</p>
+    <p>Bestellen komt in stap 2. Nu kun je het menu bekijken.</p>
+    <a class="knop" href="/">Bekijk het menu</a>
+</section>
+{% endblock %}

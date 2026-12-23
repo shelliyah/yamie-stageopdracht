@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block titel %}Menu - Yamie Pastabar{% endblock %}
+
+{% block inhoud %}
+<h1>Ons menu</h1>
+<p>Iedereen kan het menu bekijken. Als klant kun je een account maken en inloggen.</p>
+
+{% for groep in groepen %}
+    <h2>{{ groep.naam }}</h2>
+
+    <div class="gerechten">
+        {% for gerecht in gerechten %}
+            {% if gerecht.groep_id == groep.id %}
+                <article class="kaart">
+                    <img src="{{ gerecht.afbeelding }}" alt="{{ gerecht.naam }}">
+                    <div class="kaart-tekst">
+                        <h3>{{ gerecht.naam }}</h3>
+                        <p>{{ gerecht.beschrijving }}</p>
+                        <strong>€ {{ "%.2f"|format(gerecht.prijs_cent / 100) }}</strong>
+                    </div>
+                </article>
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endfor %}
+{% endblock %}
